@@ -1,7 +1,19 @@
 public class Solution {
 
     public int jump(int[] nums) {
-        
+        /**
+         * solved using greedy algorithm
+         */
+        int jump = 0, currMax = 0, currEnd = 0;
+
+        for (int i = 0; i < nums.length - 1; i++) {
+            currMax = Math.max(currMax, i + nums[i]);
+            if (i == currEnd) {
+                jump++;
+                currEnd = currMax;
+            }
+        }
+        return jump;
     }
 
 }
